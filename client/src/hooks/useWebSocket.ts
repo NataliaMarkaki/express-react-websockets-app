@@ -45,7 +45,7 @@ export function useWebSocket(
         setConnected(true);
       };
 
-      ws.onMessage = (event) => {
+      ws.onmessage = (event) => {
         bufferRef.current.push(JSON.parse(event.data) as Message);
       };
 
@@ -70,7 +70,7 @@ export function useWebSocket(
       cancelAnimationFrame(frame);
       if (ws) {
         ws.onopen = null;
-        ws.onMessage = null;
+        ws.onmessage = null;
         ws.onclose = null;
         ws.onerror = null;
         ws.close();

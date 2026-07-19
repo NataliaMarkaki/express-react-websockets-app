@@ -44,12 +44,12 @@ wss.on('connection', (ws) => {
   const interval = setInterval(() => {
     if (ws.readyState !== WebSocket.OPEN) return;
 
-    const Message: Message = {
+    const message: Message = {
       id: nextId++,
       value: Math.random(),
       timestamp: Date.now(),
     };
-    ws.send(JSON.stringify(Message));
+    ws.send(JSON.stringify(message));
   }, INTERVAL_MS);
 
   ws.on('close', () => {
