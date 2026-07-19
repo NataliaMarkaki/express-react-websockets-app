@@ -1,31 +1,31 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef } from 'react';
 import { useWebSocket } from './hooks/useWebSocket';
 import type { Message } from './types/websocket';
+import { Table, type TableHandle } from './components/Table';
 
 function App() {
-  const [latest, setLatest] = useState<Message | null>(null);
+  const tableRef = useRef<TableHandle | null>(null);
 
-  const onBatch = useCallback((Messages: Message[]) => {
-    setLatest(Messages[Messages.length - 1]);
+  const onBatch = useCallback((messages: Message[]) => {
+    tableRef.current?.pushBatch(messages);
   }, []);
 
   const { connected } = useWebSocket(onBatch);
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 bg-gray-50 text-gray-700">
-      <h1 className="text-2xl font-medium text-gray-900">
-        Real-Time Dashboard
-      </h1>
-      <span className={connected ? 'text-green-600' : 'text-red-600'}>
-        {connected ? 'connected' : 'disconnected'}
-      </span>
-      <p className="font-mono text-sm">
-        {latest
-          ? `#${latest.id}  ${latest.value.toFixed(6)}  ${new Date(
-              latest.timestamp,
-            ).toLocaleTimeString()}`
-          : 'waiting for data…'}
-      </p>
+    <div className="mx-auto flex h-full max-w-4xl flex-col gap-4 bg-gray-50 p-8">
+      <div className="flex items-baseline justify-between">
+        <h1 className="text-2xl font-medium text-gray-900">
+          Real-Time Dashboard
+        </h1>
+        <span className={connected ? 'text-green-600' : 'text-red-600'}>
+          {connected ? 'connected' : 'disconnected'}
+        </span>
+      </div>
+
+      <div className="min-h-0 flex-1">
+        <Table handleRef={tableRef} />
+      </div>
     </div>
   );
 }
