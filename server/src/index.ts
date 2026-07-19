@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
 
-interface MESSAGE {
+interface Message {
   id: number;
   value: number;
   timestamp: number;
@@ -44,12 +44,12 @@ wss.on('connection', (ws) => {
   const interval = setInterval(() => {
     if (ws.readyState !== WebSocket.OPEN) return;
 
-    const message: MESSAGE = {
+    const Message: Message = {
       id: nextId++,
       value: Math.random(),
       timestamp: Date.now(),
     };
-    ws.send(JSON.stringify(message));
+    ws.send(JSON.stringify(Message));
   }, INTERVAL_MS);
 
   ws.on('close', () => {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import type { MESSAGE } from '../types/websocket';
+import type { Message } from '../types/websocket';
 
 const RECONNECT_DELAY_MS = 1000;
 
@@ -14,14 +14,14 @@ function getSocketUrl(): string {
 }
 
 export function useWebSocket(
-  onBatch: (ticks: MESSAGE[]) => void,
+  onBatch: (ticks: Message[]) => void,
 ): UseWebSocketResult {
   const [connected, setConnected] = useState(false);
 
   const onBatchRef = useRef(onBatch);
   onBatchRef.current = onBatch;
 
-  const bufferRef = useRef<MESSAGE[]>([]);
+  const bufferRef = useRef<Message[]>([]);
 
   useEffect(() => {
     let ws: WebSocket | null = null;
@@ -45,8 +45,8 @@ export function useWebSocket(
         setConnected(true);
       };
 
-      ws.onmessage = (event) => {
-        bufferRef.current.push(JSON.parse(event.data) as MESSAGE);
+      ws.onMessage = (event) => {
+        bufferRef.current.push(JSON.parse(event.data) as Message);
       };
 
       ws.onclose = () => {
@@ -70,7 +70,7 @@ export function useWebSocket(
       cancelAnimationFrame(frame);
       if (ws) {
         ws.onopen = null;
-        ws.onmessage = null;
+        ws.onMessage = null;
         ws.onclose = null;
         ws.onerror = null;
         ws.close();
