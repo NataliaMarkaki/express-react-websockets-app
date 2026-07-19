@@ -14,7 +14,11 @@ import type { Message } from '../types/websocket';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
-const ROW_COUNT = 20;
+const ROW_COUNT = 60;
+const ROW_HEIGHT = 30;
+const HEADER_HEIGHT = 36;
+const VISIBLE_ROWS = 20;
+const GRID_HEIGHT = HEADER_HEIGHT + VISIBLE_ROWS * ROW_HEIGHT;
 
 const numericCell = {
   textAlign: 'center' as const,
@@ -101,8 +105,8 @@ export function Table({ handleRef }: TableProps) {
         fontFamily: 'ui-sans-serif, system-ui, sans-serif',
         cellFontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
         fontSize: 13,
-        rowHeight: 30,
-        headerHeight: 36,
+        rowHeight: ROW_HEIGHT,
+        headerHeight: HEADER_HEIGHT,
         headerFontWeight: 600,
         borderColor: '#e5e7eb',
         oddRowBackgroundColor: '#fafafa',
@@ -138,7 +142,7 @@ export function Table({ handleRef }: TableProps) {
   // Used Claude for quickly learning the API of ag-grid-react.
   // Mostly copied from their docs and examples, but I had to figure out how to use the `applyTransactionAsync` method to update the rows with new messages.
   return (
-    <div className="h-full w-full">
+    <div className="w-full" style={{ height: GRID_HEIGHT }}>
       <AgGridReact<Row>
         theme={theme}
         rowData={rowData}

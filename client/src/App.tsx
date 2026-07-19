@@ -40,7 +40,7 @@ function App() {
 
       <ConnectionBanner connected={connected} />
       <StatsBar handleRef={statsRef} />
-      <div className="min-h-0 flex-1">
+      <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <Table handleRef={tableRef} />
       </div>
     </div>
