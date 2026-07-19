@@ -2,6 +2,7 @@ import { useCallback, useRef } from 'react';
 import { useWebSocket } from './hooks/useWebSocket';
 import type { Message } from './types/websocket';
 import { Table, type TableHandle } from './components/Table';
+import { ConnectionBanner } from './components/ConnectionBanner';
 
 function App() {
   const tableRef = useRef<TableHandle | null>(null);
@@ -22,7 +23,7 @@ function App() {
           {connected ? 'connected' : 'disconnected'}
         </span>
       </div>
-
+      <ConnectionBanner connected={connected} />
       <div className="min-h-0 flex-1">
         <Table handleRef={tableRef} />
       </div>
