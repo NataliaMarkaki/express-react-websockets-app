@@ -14,7 +14,7 @@ function getSocketUrl(): string {
 }
 
 export function useWebSocket(
-  onBatch: (ticks: Message[]) => void,
+  onBatch: (messages: Message[]) => void,
 ): UseWebSocketResult {
   const [connected, setConnected] = useState(false);
 
