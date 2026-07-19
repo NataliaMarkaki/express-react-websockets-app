@@ -16,3 +16,7 @@ body {
     Roboto,
     sans-serif;
 }
+
+.header-centered .ag-header-cell-label {
+  justify-content: center;
+}

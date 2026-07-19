@@ -14,7 +14,12 @@ import type { Message } from '../types/websocket';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
-const ROW_COUNT = 60;
+const ROW_COUNT = 20;
+
+const numericCell = {
+  textAlign: 'center' as const,
+  fontVariantNumeric: 'tabular-nums',
+};
 
 interface Row {
   slot: number;
@@ -46,16 +51,26 @@ export function Table({ handleRef }: TableProps) {
   const columnDefs = useMemo<ColDef<Row>[]>(
     () => [
       {
+        headerName: 'Slot',
+        field: 'slot',
+        width: 120,
+        sortable: true,
+        sort: 'asc',
+        cellStyle: { ...numericCell, color: '#4b5563' },
+      },
+      {
         headerName: 'ID',
         width: 120,
         valueGetter: (p) => p.data?.message?.id ?? null,
+        cellStyle: numericCell,
       },
       {
         headerName: 'Value',
-        width: 160,
+        flex: 1,
         valueGetter: (p) => p.data?.message?.value ?? null,
         valueFormatter: (p: ValueFormatterParams<Row, number>) =>
           p.value == null ? '' : p.value.toFixed(6),
+        cellStyle: numericCell,
       },
       {
         headerName: 'Timestamp',
@@ -63,19 +78,38 @@ export function Table({ handleRef }: TableProps) {
         valueGetter: (p) => p.data?.message?.timestamp ?? null,
         valueFormatter: (p: ValueFormatterParams<Row, number>) =>
           p.value == null ? '' : new Date(p.value).toLocaleTimeString(),
+        cellStyle: { ...numericCell, color: '#6b7280' },
       },
     ],
     [],
   );
 
   const defaultColDef = useMemo<ColDef>(
-    () => ({ sortable: true, resizable: true }),
+    () => ({
+      sortable: false,
+      resizable: true,
+      headerClass: 'header-centered',
+    }),
     [],
   );
 
   const rowData = useMemo(() => seedRows(), []);
 
-  const theme = useMemo(() => themeQuartz, []);
+  const theme = useMemo(
+    () =>
+      themeQuartz.withParams({
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        cellFontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fontSize: 13,
+        rowHeight: 30,
+        headerHeight: 36,
+        headerFontWeight: 600,
+        borderColor: '#e5e7eb',
+        oddRowBackgroundColor: '#fafafa',
+        wrapperBorder: false,
+      }),
+    [],
+  );
 
   const onGridReady = useCallback(
     (event: GridReadyEvent<Row>) => {
@@ -101,6 +135,8 @@ export function Table({ handleRef }: TableProps) {
     [handleRef],
   );
 
+  // Used Claude for quickly learning the API of ag-grid-react.
+  // Mostly copied from their docs and examples, but I had to figure out how to use the `applyTransactionAsync` method to update the rows with new messages.
   return (
     <div className="h-full w-full">
       <AgGridReact<Row>
