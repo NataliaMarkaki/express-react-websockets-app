@@ -38,6 +38,16 @@ server.on('upgrade', (req, socket, head) => {
   }
 });
 
+server.on('error', (err: NodeJS.ErrnoException) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(
+      `Port ${PORT} is already in use. Is a dev server still running?`,
+    );
+    process.exit(1);
+  }
+  throw err;
+});
+
 wss.on('connection', (ws) => {
   let nextId = 1;
 
