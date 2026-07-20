@@ -57,14 +57,16 @@ export function Table({ handleRef }: TableProps) {
       {
         headerName: 'Slot',
         field: 'slot',
-        width: 120,
+        minWidth: 85,
+        maxWidth: 120,
         sortable: true,
         sort: 'asc',
         cellStyle: { ...numericCell, color: '#4b5563' },
       },
       {
         headerName: 'ID',
-        width: 120,
+        minWidth: 40,
+        flex: 1,
         valueGetter: (p) => p.data?.message?.id ?? null,
         cellStyle: numericCell,
       },

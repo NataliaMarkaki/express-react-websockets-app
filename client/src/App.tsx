@@ -17,7 +17,7 @@ function App() {
   const { connected } = useWebSocket(onBatch);
 
   return (
-    <div className="mx-auto flex h-full max-w-5xl flex-col gap-5 p-8">
+    <div className="mx-auto flex h-full max-w-5xl flex-col gap-5 p-4 sm:p-8">
       <header className="flex items-baseline justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-gray-900">
